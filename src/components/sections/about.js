@@ -216,11 +216,6 @@ const About = () => {
             </div>
           </div>
 
-          <p>
-            Beyond work, I build projects exploring multi-tenant authorization, gRPC services, and
-            practical database-backed workflows.
-          </p>
-
           <p>Technologies I have been working with recently:</p>
 
           <ul className="skills-list">
