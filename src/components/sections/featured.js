@@ -384,6 +384,7 @@ const Featured = () => {
               tech
               github
               external
+              preview
             }
             html
           }
@@ -416,9 +417,9 @@ const Featured = () => {
         {featuredProjects &&
           featuredProjects.map(({ node }, i) => {
             const { frontmatter, html } = node;
-            const { external, title, tech, github, cover } = frontmatter;
+            const { external, preview, title, tech, github, cover } = frontmatter;
             const image = cover ? getImage(cover) : null;
-            const primaryLink = external || github;
+            const primaryLink = external || preview || github;
 
             return (
               <StyledProject key={i} ref={el => (revealProjects.current[i] = el)}>
@@ -449,8 +450,11 @@ const Featured = () => {
                           <Icon name="GitHub" />
                         </a>
                       )}
-                      {external && (
-                        <a href={external} aria-label="Open live project" className="external">
+                      {(external || preview) && (
+                        <a
+                          href={external || preview}
+                          aria-label={external ? 'Open live project' : 'View project preview'}
+                          className="external">
                           <Icon name="External" />
                         </a>
                       )}

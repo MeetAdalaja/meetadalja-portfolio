@@ -63,6 +63,45 @@ const StyledHeroSection = styled.section`
     line-height: 1.45;
   }
 
+  .metric-strip {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(110px, 1fr));
+    gap: 10px;
+    margin-top: 24px;
+    max-width: 720px;
+
+    @media (max-width: 720px) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    @media (max-width: 420px) {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .metric {
+    padding: 14px;
+    border: 1px solid rgba(244, 247, 243, 0.1);
+    border-radius: var(--border-radius);
+    background-color: rgba(19, 32, 29, 0.72);
+
+    span {
+      display: block;
+      color: var(--white);
+      font-family: var(--font-mono);
+      font-size: var(--fz-xl);
+      line-height: 1;
+    }
+
+    small {
+      display: block;
+      margin-top: 8px;
+      color: var(--slate);
+      font-size: var(--fz-xs);
+      line-height: 1.3;
+    }
+  }
+
   .cta-row {
     display: flex;
     flex-wrap: wrap;
@@ -238,6 +277,13 @@ const Hero = () => {
     return () => clearTimeout(timeout);
   }, []);
 
+  const metrics = [
+    ['4+', 'years building software'],
+    ['12-stage', 'device provisioning workflow'],
+    ['5-level', 'role-based access control'],
+    ['50+', 'additional orders per month'],
+  ];
+
   const copyItems = [
     <p key="kicker" className="kicker">
       Full Stack Software Engineer
@@ -253,6 +299,14 @@ const Hero = () => {
       Angular, Node.js, PostgreSQL, and AWS. I focus on secure systems, thoughtful interfaces,
       production reliability, and measurable performance improvements.
     </p>,
+    <div key="metrics" className="metric-strip">
+      {metrics.map(([value, label]) => (
+        <div className="metric" key={label}>
+          <span>{value}</span>
+          <small>{label}</small>
+        </div>
+      ))}
+    </div>,
     <div key="cta" className="cta-row">
       <a className="hero-link primary" href="#projects">
         Explore Work
