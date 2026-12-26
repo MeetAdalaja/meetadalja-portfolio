@@ -1,5 +1,6 @@
 ---
 serial: '07'
+priority: 22
 title: 'Calculator'
 github: ''
 external: ''

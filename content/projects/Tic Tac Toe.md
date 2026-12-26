@@ -1,5 +1,6 @@
 ---
 serial: '10'
+priority: 12
 title: 'Tic Tac Toe'
 github: 'https://github.com/MeetAdalaja/Tic_Tac_Toe'
 external: 'https://meetadalaja.github.io/Tic_Tac_Toe/'

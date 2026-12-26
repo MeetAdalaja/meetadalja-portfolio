@@ -278,26 +278,26 @@ const Hero = () => {
   }, []);
 
   const metrics = [
+    ['8', 'enterprise microservices'],
+    ['100+', 'REST APIs developed'],
+    ['30–40%', 'faster dashboards'],
     ['200+', 'daily users supported'],
-    ['2.2s -> 1.2s', 'p95 latency improved'],
-    ['100+', 'REST endpoints shipped'],
-    ['5-level', 'RBAC product model'],
   ];
 
   const copyItems = [
     <p key="kicker" className="kicker">
-      Full-stack developer & team lead
+      Full Stack Software Engineer
     </p>,
     <h1 key="name" className="big-heading">
       Meet Adalaja.
     </h1>,
     <h2 key="headline" className="big-heading">
-      I build secure, fast product experiences.
+      I engineer scalable software, from UI to infrastructure.
     </h2>,
     <p key="summary" className="summary">
-      I turn fuzzy product problems into clean interfaces, predictable APIs, and releases that teams
-      can trust. My work spans React, Angular, Next.js, Node/NestJS, SQL/MongoDB, JWT/RBAC, CI/CD,
-      and performance tuning with measurable business impact.
+      I build enterprise web applications, microservices, and reliable APIs using TypeScript, React,
+      Angular, Node.js, PostgreSQL, and AWS. I focus on secure systems, thoughtful interfaces,
+      production reliability, and measurable performance improvements.
     </p>,
     <div key="metrics" className="metric-strip">
       {metrics.map(([value, label]) => (
@@ -330,39 +330,39 @@ const Hero = () => {
       <div className="panel-body">
         <div className="status">
           <p className="label">current signal</p>
-          <strong>Product engineer with a security and reliability bias.</strong>
+          <strong>Full-stack engineering with production ownership.</strong>
         </div>
 
         <div className="signal-row">
-          <span>checkout</span>
+          <span>services</span>
           <div className="rail">
             <span style={{ width: '82%' }} />
           </div>
-          <span>+$180K</span>
+          <span>8</span>
         </div>
         <div className="signal-row">
-          <span>MTTR</span>
+          <span>APIs</span>
           <div className="rail">
             <span style={{ width: '72%' }} />
           </div>
-          <span>-45%</span>
+          <span>100+</span>
         </div>
         <div className="signal-row">
-          <span>release</span>
+          <span>speed</span>
           <div className="rail">
             <span style={{ width: '64%' }} />
           </div>
-          <span>8 &rarr; 4/qtr</span>
+          <span>+30–40%</span>
         </div>
 
         <div className="panel-note">
           <p>
             <span>Security</span>
-            JWT, RBAC, OpenAPI, validation, webhooks, idempotency.
+            JWT, RBAC, OpenAPI, API validation, and secure integrations.
           </p>
           <p>
             <span>Delivery</span>
-            PR standards, mentoring, CI/CD, Docker, Azure/AWS parity.
+            AWS, Docker, CI/CD, code reviews, and incident response.
           </p>
         </div>
       </div>

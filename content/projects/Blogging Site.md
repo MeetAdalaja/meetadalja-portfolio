@@ -1,5 +1,6 @@
 ---
 serial: '01'
+priority: 20
 title: 'Blogging Site'
 github: ''
 external: ''

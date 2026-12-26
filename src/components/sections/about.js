@@ -169,16 +169,17 @@ const About = () => {
   }, []);
 
   const skills = [
-    'TypeScript / JavaScript / SQL',
+    'TypeScript / JavaScript / Python / Java / SQL',
     'React / Next.js / Angular',
-    'Redux Toolkit / RTK Query',
-    'Node.js / Express / NestJS',
-    'PostgreSQL / MySQL / MongoDB',
-    'Redis / TypeORM / Migrations',
-    'JWT / RBAC / Swagger / GraphQL',
-    'Jest / Supertest / API testing',
-    'Docker / CI/CD / GitHub Actions',
-    'AWS / Azure DevOps / Linux',
+    'Redux Toolkit / RTK Query / Material UI',
+    'Node.js / Express / NestJS / GraphQL',
+    'REST APIs / RabbitMQ / Microservices',
+    'PostgreSQL / MySQL / MongoDB / Redis',
+    'TypeORM / Knex.js / Migrations',
+    'JWT / RBAC / Swagger / OpenAPI',
+    'Jest / Vitest / Supertest / SonarQube',
+    'AWS / Docker / CI/CD / GitHub Actions',
+    'Jenkins / Azure DevOps / Linux',
   ];
 
   return (
@@ -188,17 +189,18 @@ const About = () => {
       <div className="inner">
         <StyledText>
           <p>
-            I am a full-stack developer who likes product work with real constraints: users waiting
-            on a slow dashboard, operators needing reliable order states, teams needing cleaner
-            release paths, and APIs that should be secure by default.
+            I am a Full Stack Software Engineer with 4+ years of experience designing and building
+            enterprise web applications, secure APIs, and reliable cloud-backed services. I care
+            about how software behaves in production as much as how it looks on screen.
           </p>
 
           <p>
-            My experience spans Purezza Technologies, TechAnek, InfoLabz, and a newer ThreatLocker
-            chapter where the through-line is security-first product thinking. I have shipped
-            React/Angular/Next.js interfaces, Node/NestJS APIs, JWT/RBAC authorization, OpenAPI
-            contracts, SQL/MongoDB data work, tests, CI/CD, and the runbooks that make production
-            less mysterious.
+            At LTTS, I work across an eight-microservice healthcare platform, from React device
+            workflows and PostgreSQL data retrieval to RabbitMQ recovery and external API
+            integrations. My previous work at ThreatLocker, Purezza Technologies, and TechAnek
+            spans SaaS applications, e-commerce engineering, API development, security, testing,
+            delivery automation, and team mentorship. I also began my career with an InfoLabz
+            internship.
           </p>
 
           <div className="focus-grid">
@@ -219,7 +221,7 @@ const About = () => {
           <p>
             I completed my M.Sc. in Computer Science at Algoma University with a 3.9 GPA, and I keep
             building practical projects that prove range: a multi-tenant RBAC task board,
-            MailGenieAI for Gmail, and a Canada crime forecasting pipeline.
+            RelayHaven Social, a clinic management API, and a Canada crime forecasting pipeline.
           </p>
 
           <p>Technologies I have been working with recently:</p>

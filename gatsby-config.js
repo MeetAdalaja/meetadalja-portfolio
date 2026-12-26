@@ -4,7 +4,7 @@ module.exports = {
   siteMetadata: {
     title: 'Meet Adalaja',
     description:
-      'Meet Adalaja is a full-stack developer and team lead building secure, fast, measurable product experiences with React, Angular, TypeScript, Node.js, NestJS, SQL, MongoDB, and CI/CD.',
+      'Meet Adalaja is a Full Stack Software Engineer specializing in TypeScript, React, Angular, Node.js, NestJS, PostgreSQL, AWS, microservices, and secure enterprise web applications.',
     siteUrl: 'https://meetadalja-portfolio.vercel.app', // No trailing slash allowed!
     image: '/og.png', // Path to your image you placed in the 'static' folder
   },

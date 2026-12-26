@@ -1,5 +1,6 @@
 ---
 serial: '04'
+priority: 24
 title: 'Library Website'
 github: ''
 external: ''

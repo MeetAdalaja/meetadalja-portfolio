@@ -217,7 +217,7 @@ export const pageQuery = graphql`
   {
     allMarkdownRemark(
       filter: { fileAbsolutePath: { regex: "/content/projects/" } }
-      sort: { fields: [frontmatter___serial], order: DESC }
+      sort: { fields: [frontmatter___priority], order: ASC }
     ) {
       edges {
         node {

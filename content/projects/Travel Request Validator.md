@@ -1,5 +1,6 @@
 ---
 serial: '03'
+priority: 26
 title: 'Travel Request Validator'
 github: ''
 external: ''

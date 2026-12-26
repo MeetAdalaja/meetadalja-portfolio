@@ -1,5 +1,6 @@
 ---
 serial: '17'
+priority: 4
 title: 'Complaint Management System'
 github: 'https://github.com/MeetAdalaja/Complaint-Management-System'
 external: ''

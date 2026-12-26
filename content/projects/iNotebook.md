@@ -1,5 +1,6 @@
 ---
 serial: '15'
+priority: 6
 title: 'iNotebook'
 github: 'https://github.com/MeetAdalaja/React-iNotebook'
 external: 'https://react-i-notebook.vercel.app/login'

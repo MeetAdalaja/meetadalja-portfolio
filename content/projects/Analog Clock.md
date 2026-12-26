@@ -1,5 +1,6 @@
 ---
 serial: '08'
+priority: 14
 title: 'Analog Clock'
 github: 'https://github.com/MeetAdalaja/Analog-Clock'
 external: 'https://meetadalaja.github.io/Analog-Clock/'

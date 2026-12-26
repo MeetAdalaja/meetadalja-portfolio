@@ -309,14 +309,53 @@ const StyledProject = styled.li`
       }
     }
   }
+
+  .project-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 18px;
+    width: 100%;
+    min-height: 330px;
+    padding: clamp(28px, 5vw, 60px);
+    background: radial-gradient(circle at 85% 15%, rgba(100, 255, 218, 0.15), transparent 55%),
+      linear-gradient(150deg, var(--navy), var(--light-navy));
+    border: 1px solid rgba(244, 247, 243, 0.12);
+    border-radius: var(--border-radius);
+    color: var(--white);
+    text-align: left;
+
+    .placeholder-kicker {
+      color: var(--green);
+      font-family: var(--font-mono);
+      font-size: var(--fz-xxs);
+      letter-spacing: 0.12em;
+    }
+
+    strong {
+      max-width: 360px;
+      font-size: clamp(24px, 3vw, 38px);
+      line-height: 1.12;
+    }
+
+    .placeholder-line {
+      width: 68px;
+      height: 3px;
+      background-color: var(--green);
+    }
+  }
 `;
 
 const Featured = () => {
   const data = useStaticQuery(graphql`
     {
       featured: allMarkdownRemark(
-        filter: { fileAbsolutePath: { regex: "/content/featured/" } }
-        sort: { fields: [frontmatter___date], order: ASC }
+        filter: {
+          fileAbsolutePath: { regex: "/content/featured/" }
+          frontmatter: { showFeatured: { ne: false } }
+        }
+        sort: { fields: [frontmatter___order], order: ASC }
       ) {
         edges {
           node {
@@ -330,7 +369,7 @@ const Featured = () => {
               tech
               github
               external
-              cta
+              preview
             }
             html
           }
@@ -363,8 +402,9 @@ const Featured = () => {
         {featuredProjects &&
           featuredProjects.map(({ node }, i) => {
             const { frontmatter, html } = node;
-            const { external, title, tech, github, cover, cta } = frontmatter;
-            const image = getImage(cover);
+            const { external, preview, title, tech, github, cover } = frontmatter;
+            const image = cover ? getImage(cover) : null;
+            const primaryLink = external || preview || github;
 
             return (
               <StyledProject key={i} ref={el => (revealProjects.current[i] = el)}>
@@ -373,7 +413,7 @@ const Featured = () => {
                     <p className="project-overline">Featured Project</p>
 
                     <h3 className="project-title">
-                      <a href={external}>{title}</a>
+                      <a href={primaryLink}>{title}</a>
                     </h3>
 
                     <div
@@ -390,18 +430,13 @@ const Featured = () => {
                     )}
 
                     <div className="project-links">
-                      {cta && (
-                        <a href={cta} aria-label="Course Link" className="cta">
-                          Learn More
-                        </a>
-                      )}
                       {github && (
                         <a href={github} aria-label="GitHub Link">
                           <Icon name="GitHub" />
                         </a>
                       )}
-                      {external && !cta && (
-                        <a href={external} aria-label="External Link" className="external">
+                      {(external || preview) && (
+                        <a href={external || preview} aria-label="View project preview" className="external">
                           <Icon name="External" />
                         </a>
                       )}
@@ -410,8 +445,16 @@ const Featured = () => {
                 </div>
 
                 <div className="project-image">
-                  <a href={external ? external : github ? github : '#'}>
-                    <GatsbyImage image={image} alt={title} className="img" />
+                  <a href={primaryLink} aria-label={`Explore ${title}`}>
+                    {image ? (
+                      <GatsbyImage image={image} alt={title} className="img" />
+                    ) : (
+                      <div className="project-placeholder">
+                        <span className="placeholder-kicker">SELECTED ENGINEERING WORK</span>
+                        <strong>{title}</strong>
+                        <span className="placeholder-line" />
+                      </div>
+                    )}
                   </a>
                 </div>
               </StyledProject>

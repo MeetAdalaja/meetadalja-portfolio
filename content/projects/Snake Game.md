@@ -1,5 +1,6 @@
 ---
 serial: '11'
+priority: 13
 title: 'Snake Game'
 github: 'https://github.com/MeetAdalaja/Snake-Game'
 external: 'https://meetadalaja.github.io/Snake-Game/'
@@ -11,4 +12,4 @@ tech:
 showInProjects: true
 ---
 
-Created a fully interactive two-player Tic Tac Toe game with audio cues, win detection animations, and intuitive UI built with HTML, CSS, and JavaScript
+Built a browser-based Snake game with keyboard-controlled movement, collision detection, and score tracking using HTML, CSS, and JavaScript
