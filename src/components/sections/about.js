@@ -111,16 +111,16 @@ const StyledPic = styled.div`
     .img {
       position: relative;
       border-radius: var(--border-radius);
-      mix-blend-mode: multiply;
-      filter: grayscale(100%) contrast(1.05);
+      mix-blend-mode: normal;
+      filter: none;
       transition: var(--transition);
     }
 
     &:hover,
     &:focus-within {
       .img {
-        filter: none;
-        mix-blend-mode: normal;
+        filter: grayscale(100%) contrast(1.05);
+        mix-blend-mode: multiply;
       }
     }
   }
@@ -189,18 +189,16 @@ const About = () => {
       <div className="inner">
         <StyledText>
           <p>
-            I am a Full Stack Software Engineer with 4+ years of experience designing and building
-            enterprise web applications, secure APIs, and reliable cloud-backed services. I care
-            about how software behaves in production as much as how it looks on screen.
+            I am a Full Stack Software Engineer who builds secure web applications and reliable
+            backend services. I enjoy solving the architectural and operational challenges that
+            emerge beyond the initial release.
           </p>
 
           <p>
-            At LTTS, I work across an eight-microservice healthcare platform, from React device
-            workflows and PostgreSQL data retrieval to RabbitMQ recovery and external API
-            integrations. My previous work at ThreatLocker, Purezza Technologies, and TechAnek
-            spans SaaS applications, e-commerce engineering, API development, security, testing,
-            delivery automation, and team mentorship. I also began my career with an InfoLabz
-            internship.
+            At LTTS, I work across eight healthcare microservices, improving device workflows,
+            PostgreSQL queries, RabbitMQ recovery, and external integrations. My earlier roles span
+            SaaS engineering at ThreatLocker, commerce systems and team leadership at Purezza, and
+            REST API development at TechAnek.
           </p>
 
           <div className="focus-grid">
@@ -219,9 +217,8 @@ const About = () => {
           </div>
 
           <p>
-            I completed my M.Sc. in Computer Science at Algoma University with a 3.9 GPA, and I keep
-            building practical projects that prove range: a multi-tenant RBAC task board,
-            RelayHaven Social, a clinic management API, and a Canada crime forecasting pipeline.
+            Beyond work, I build projects exploring multi-tenant authorization, gRPC services, and
+            practical database-backed workflows.
           </p>
 
           <p>Technologies I have been working with recently:</p>
