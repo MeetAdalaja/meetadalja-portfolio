@@ -169,7 +169,7 @@ const About = () => {
   }, []);
 
   const skills = [
-    'TypeScript / JavaScript / Python / Java / SQL',
+    'TypeScript / JavaScript / SQL',
     'React / Next.js / Angular',
     'Redux Toolkit / RTK Query / Material UI',
     'Node.js / Express / NestJS / GraphQL',
@@ -205,16 +205,16 @@ const About = () => {
 
           <div className="focus-grid">
             <div className="focus-card">
-              <span>01 / Product UI</span>
-              <p>Interfaces that feel clear under pressure, not just polished in a screenshot.</p>
+              <span>01 / Backend Engineering</span>
+              <p>Business logic, REST APIs, validation, and data models built for operational workflows.</p>
             </div>
             <div className="focus-card">
-              <span>02 / Platform APIs</span>
-              <p>Typed contracts, validation, permissions, testing, and measurable latency wins.</p>
+              <span>02 / Service Architecture</span>
+              <p>Typed contracts, RBAC, integrations, queues, and maintainable services.</p>
             </div>
             <div className="focus-card">
-              <span>03 / Team Systems</span>
-              <p>PR standards, mentoring, sprint breakdown, CI/CD, and fewer repeat defects.</p>
+              <span>03 / Production Reliability</span>
+              <p>CI/CD, testing, code reviews, incident response, and dependable releases.</p>
             </div>
           </div>
 

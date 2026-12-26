@@ -63,45 +63,6 @@ const StyledHeroSection = styled.section`
     line-height: 1.45;
   }
 
-  .metric-strip {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(110px, 1fr));
-    gap: 10px;
-    margin-top: 24px;
-    max-width: 720px;
-
-    @media (max-width: 720px) {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    @media (max-width: 420px) {
-      grid-template-columns: 1fr;
-    }
-  }
-
-  .metric {
-    padding: 14px;
-    border: 1px solid rgba(244, 247, 243, 0.1);
-    border-radius: var(--border-radius);
-    background-color: rgba(19, 32, 29, 0.72);
-
-    span {
-      display: block;
-      color: var(--white);
-      font-family: var(--font-mono);
-      font-size: var(--fz-xl);
-      line-height: 1;
-    }
-
-    small {
-      display: block;
-      margin-top: 8px;
-      color: var(--slate);
-      font-size: var(--fz-xs);
-      line-height: 1.3;
-    }
-  }
-
   .cta-row {
     display: flex;
     flex-wrap: wrap;
@@ -277,13 +238,6 @@ const Hero = () => {
     return () => clearTimeout(timeout);
   }, []);
 
-  const metrics = [
-    ['8', 'enterprise microservices'],
-    ['100+', 'REST APIs developed'],
-    ['30–40%', 'faster dashboards'],
-    ['200+', 'daily users supported'],
-  ];
-
   const copyItems = [
     <p key="kicker" className="kicker">
       Full Stack Software Engineer
@@ -299,14 +253,6 @@ const Hero = () => {
       Angular, Node.js, PostgreSQL, and AWS. I focus on secure systems, thoughtful interfaces,
       production reliability, and measurable performance improvements.
     </p>,
-    <div key="metrics" className="metric-strip">
-      {metrics.map(([value, label]) => (
-        <div className="metric" key={label}>
-          <span>{value}</span>
-          <small>{label}</small>
-        </div>
-      ))}
-    </div>,
     <div key="cta" className="cta-row">
       <a className="hero-link primary" href="#projects">
         Explore Work
@@ -318,51 +264,51 @@ const Hero = () => {
   ];
 
   const signalPanel = (
-    <aside className="signal-panel" aria-label="Selected engineering impact">
+    <aside className="signal-panel" aria-label="Engineering strengths">
       <div className="panel-top">
         <div className="lights" aria-hidden="true">
           <span />
           <span />
           <span />
         </div>
-        <span>impact.log</span>
+        <span>engineering.log</span>
       </div>
       <div className="panel-body">
         <div className="status">
-          <p className="label">current signal</p>
-          <strong>Full-stack engineering with production ownership.</strong>
+          <p className="label">engineering focus</p>
+          <strong>Full-stack engineering with backend depth and production ownership.</strong>
         </div>
 
         <div className="signal-row">
-          <span>services</span>
+          <span>backend</span>
           <div className="rail">
-            <span style={{ width: '82%' }} />
+            <span style={{ width: '84%' }} />
           </div>
-          <span>8</span>
+          <span>REST</span>
         </div>
         <div className="signal-row">
-          <span>APIs</span>
+          <span>systems</span>
           <div className="rail">
-            <span style={{ width: '72%' }} />
+            <span style={{ width: '76%' }} />
           </div>
-          <span>100+</span>
+          <span>RBAC</span>
         </div>
         <div className="signal-row">
-          <span>speed</span>
+          <span>delivery</span>
           <div className="rail">
-            <span style={{ width: '64%' }} />
+            <span style={{ width: '71%' }} />
           </div>
-          <span>+30–40%</span>
+          <span>CI/CD</span>
         </div>
 
         <div className="panel-note">
           <p>
             <span>Security</span>
-            JWT, RBAC, OpenAPI, API validation, and secure integrations.
+            JWT, RBAC, validation, OpenAPI, and secure service integrations.
           </p>
           <p>
-            <span>Delivery</span>
-            AWS, Docker, CI/CD, code reviews, and incident response.
+            <span>Reliability</span>
+            AWS, Docker, testing, code reviews, and incident response.
           </p>
         </div>
       </div>

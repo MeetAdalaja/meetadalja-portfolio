@@ -89,6 +89,11 @@ const StyledProject = styled.li`
         grid-column: 1 / -1;
       }
     }
+
+    .project-placeholder {
+      align-items: flex-start;
+      text-align: left;
+    }
   }
 
   .project-content {
@@ -254,16 +259,21 @@ const StyledProject = styled.li`
     grid-row: 1 / -1;
     position: relative;
     z-index: 1;
+    min-height: 330px;
 
     @media (max-width: 768px) {
       grid-column: 1 / -1;
       height: 100%;
+      min-height: 280px;
       opacity: 0.25;
     }
 
     a {
+      display: flex;
+      align-items: stretch;
       width: 100%;
       height: 100%;
+      min-height: inherit;
       background-color: var(--green);
       border-radius: var(--border-radius);
       vertical-align: middle;
@@ -296,15 +306,19 @@ const StyledProject = styled.li`
       }
     }
 
-    .img {
+    .img,
+    .gatsby-image-wrapper {
+      width: 100%;
+      height: 100%;
+      min-height: inherit;
       border-radius: var(--border-radius);
+    }
+
+    .img {
       mix-blend-mode: multiply;
       filter: saturate(0.7) contrast(1.04) brightness(86%);
 
       @media (max-width: 768px) {
-        object-fit: cover;
-        width: auto;
-        height: 100%;
         filter: grayscale(100%) contrast(1) brightness(50%);
       }
     }
@@ -313,18 +327,19 @@ const StyledProject = styled.li`
   .project-placeholder {
     display: flex;
     flex-direction: column;
-    align-items: flex-start;
+    align-items: flex-end;
     justify-content: center;
     gap: 18px;
     width: 100%;
-    min-height: 330px;
+    height: 100%;
+    min-height: inherit;
     padding: clamp(28px, 5vw, 60px);
     background: radial-gradient(circle at 85% 15%, rgba(100, 255, 218, 0.15), transparent 55%),
       linear-gradient(150deg, var(--navy), var(--light-navy));
     border: 1px solid rgba(244, 247, 243, 0.12);
     border-radius: var(--border-radius);
     color: var(--white);
-    text-align: left;
+    text-align: right;
 
     .placeholder-kicker {
       color: var(--green);
@@ -334,8 +349,8 @@ const StyledProject = styled.li`
     }
 
     strong {
-      max-width: 360px;
-      font-size: clamp(24px, 3vw, 38px);
+      max-width: min(260px, 56%);
+      font-size: clamp(22px, 2.5vw, 32px);
       line-height: 1.12;
     }
 
@@ -369,7 +384,6 @@ const Featured = () => {
               tech
               github
               external
-              preview
             }
             html
           }
@@ -402,9 +416,9 @@ const Featured = () => {
         {featuredProjects &&
           featuredProjects.map(({ node }, i) => {
             const { frontmatter, html } = node;
-            const { external, preview, title, tech, github, cover } = frontmatter;
+            const { external, title, tech, github, cover } = frontmatter;
             const image = cover ? getImage(cover) : null;
-            const primaryLink = external || preview || github;
+            const primaryLink = external || github;
 
             return (
               <StyledProject key={i} ref={el => (revealProjects.current[i] = el)}>
@@ -435,8 +449,8 @@ const Featured = () => {
                           <Icon name="GitHub" />
                         </a>
                       )}
-                      {(external || preview) && (
-                        <a href={external || preview} aria-label="View project preview" className="external">
+                      {external && (
+                        <a href={external} aria-label="Open live project" className="external">
                           <Icon name="External" />
                         </a>
                       )}
