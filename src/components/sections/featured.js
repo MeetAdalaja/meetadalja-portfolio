@@ -20,7 +20,7 @@ const StyledProject = styled.li`
   position: relative;
   display: grid;
   grid-gap: 10px;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-template-columns: repeat(12, 1fr);
   align-items: center;
 
   @media (max-width: 768px) {
@@ -41,26 +41,53 @@ const StyledProject = styled.li`
 
   &:nth-of-type(odd) {
     .project-content {
-      grid-column: 8 / -1;
+      grid-column: 7 / -1;
       text-align: right;
-    }
 
+      @media (max-width: 1080px) {
+        grid-column: 5 / -1;
+      }
+      @media (max-width: 768px) {
+        grid-column: 1 / -1;
+        padding: 40px 40px 30px;
+        text-align: left;
+      }
+      @media (max-width: 480px) {
+        padding: 25px 25px 20px;
+      }
+    }
     .project-tech-list {
       justify-content: flex-end;
 
+      @media (max-width: 768px) {
+        justify-content: flex-start;
+      }
+
       li {
-        margin: 0 0 5px 18px;
+        margin: 0 0 5px 20px;
+
+        @media (max-width: 768px) {
+          margin: 0 10px 5px 0;
+        }
       }
     }
-
     .project-links {
       justify-content: flex-end;
       margin-left: 0;
       margin-right: -10px;
-    }
 
+      @media (max-width: 768px) {
+        justify-content: flex-start;
+        margin-left: -10px;
+        margin-right: 0;
+      }
+    }
     .project-image {
-      grid-column: 1 / 7;
+      grid-column: 1 / 8;
+
+      @media (max-width: 768px) {
+        grid-column: 1 / -1;
+      }
     }
 
     .project-placeholder {
@@ -71,10 +98,26 @@ const StyledProject = styled.li`
 
   .project-content {
     position: relative;
-    grid-column: 1 / 6;
-    grid-row: 1;
-    min-width: 0;
-    z-index: 2;
+    grid-column: 1 / 7;
+    grid-row: 1 / -1;
+
+    @media (max-width: 1080px) {
+      grid-column: 1 / 9;
+    }
+
+    @media (max-width: 768px) {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      height: 100%;
+      grid-column: 1 / -1;
+      padding: 40px 40px 30px;
+      z-index: 5;
+    }
+
+    @media (max-width: 480px) {
+      padding: 30px 25px 20px;
+    }
   }
 
   .project-overline {
@@ -86,11 +129,8 @@ const StyledProject = styled.li`
   }
 
   .project-title {
-    max-width: 100%;
     color: var(--lightest-slate);
-    font-size: clamp(22px, 2.6vw, 28px);
-    line-height: 1.2;
-    overflow-wrap: anywhere;
+    font-size: clamp(24px, 5vw, 28px);
 
     a {
       z-index: 2;
@@ -168,8 +208,7 @@ const StyledProject = styled.li`
       color: var(--light-slate);
       font-family: var(--font-mono);
       font-size: var(--fz-xs);
-      white-space: normal;
-      overflow-wrap: anywhere;
+      white-space: nowrap;
     }
 
     @media (max-width: 768px) {
@@ -215,7 +254,8 @@ const StyledProject = styled.li`
   }
 
   .project-image {
-    grid-column: 7 / -1;
+    ({ theme }) => theme.mixins.boxShadow;
+    grid-column: 6 / -1;
     grid-row: 1 / -1;
     position: relative;
     z-index: 1;
@@ -223,8 +263,13 @@ const StyledProject = styled.li`
     overflow: hidden;
     border: 1px solid rgba(244, 247, 243, 0.12);
     border-radius: var(--border-radius);
-    transform: translate(0, 0);
-    transition: transform 300ms ease, border-color 300ms ease, box-shadow 300ms ease;
+    transition: border-color 300ms ease, box-shadow 300ms ease;
+
+    @media (max-width: 768px) {
+      grid-column: 1 / -1;
+      height: 100%;
+      min-height: 280px;
+    }
 
     a {
       position: relative;
@@ -269,8 +314,8 @@ const StyledProject = styled.li`
 
     &:hover,
     &:focus-within {
-      border-color: var(--green);
-      box-shadow: 5px 5px 0 0 var(--green), 0 26px 60px -36px var(--navy-shadow);
+      border-color: rgba(53, 240, 189, 0.42);
+      box-shadow: 0 26px 60px -36px var(--navy-shadow), 0 0 0 1px rgba(53, 240, 189, 0.1);
 
       a:before {
         opacity: 1;
@@ -288,11 +333,6 @@ const StyledProject = styled.li`
     }
 
     @media (prefers-reduced-motion: no-preference) and (hover: hover) {
-      &:hover,
-      &:focus-within {
-        transform: translate(-4px, -4px);
-      }
-
       &:hover .img,
       &:hover .gatsby-image-wrapper,
       &:focus-within .img,
@@ -307,7 +347,6 @@ const StyledProject = styled.li`
       .img,
       .gatsby-image-wrapper {
         transition: none;
-        transform: none;
       }
     }
   }
@@ -337,10 +376,9 @@ const StyledProject = styled.li`
     }
 
     strong {
-      max-width: 100%;
+      max-width: min(260px, 56%);
       font-size: clamp(22px, 2.5vw, 32px);
       line-height: 1.12;
-      overflow-wrap: anywhere;
     }
 
     .placeholder-line {
@@ -349,63 +387,6 @@ const StyledProject = styled.li`
       background-color: var(--green);
     }
   }
-  @media (max-width: 920px) {
-    grid-row-gap: 24px;
-
-    .project-content,
-    .project-image {
-      grid-column: 1 / -1;
-    }
-
-    .project-content {
-      grid-row: 1;
-      text-align: left;
-    }
-
-    .project-image {
-      grid-row: 2;
-      height: auto;
-      min-height: 280px;
-    }
-
-    .project-tech-list {
-      justify-content: flex-start;
-    }
-
-    .project-links {
-      justify-content: flex-start;
-      margin-left: -10px;
-      margin-right: 0;
-    }
-
-    &:nth-of-type(odd) {
-      .project-content {
-        grid-column: 1 / -1;
-        grid-row: 1;
-        text-align: left;
-      }
-
-      .project-image {
-        grid-column: 1 / -1;
-        grid-row: 2;
-      }
-
-      .project-tech-list {
-        justify-content: flex-start;
-
-        li {
-          margin: 0 18px 5px 0;
-        }
-      }
-
-      .project-links {
-        justify-content: flex-start;
-        margin-left: -10px;
-        margin-right: 0;
-      }
-    }
-  }
-
 `;
 
 const Featured = () => {
