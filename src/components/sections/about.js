@@ -108,7 +108,8 @@ const StyledPic = styled.div`
     border-radius: var(--border-radius);
     background-color: var(--light-navy);
     box-shadow: 0 28px 70px -44px var(--navy-shadow);
-    transition: border-color 300ms ease, box-shadow 300ms ease;
+    transform: translate(0, 0);
+    transition: transform 300ms ease, border-color 300ms ease, box-shadow 300ms ease;
 
     &:after {
       content: '';
@@ -133,8 +134,8 @@ const StyledPic = styled.div`
 
     &:hover,
     &:focus-within {
-      border-color: rgba(53, 240, 189, 0.45);
-      box-shadow: 0 34px 76px -40px var(--navy-shadow), 0 0 0 1px rgba(53, 240, 189, 0.12);
+      border-color: var(--green);
+      box-shadow: 5px 5px 0 0 var(--green), 0 34px 76px -40px var(--navy-shadow);
 
       &:after {
         opacity: 1;
@@ -146,8 +147,16 @@ const StyledPic = styled.div`
       }
     }
 
+    @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+      &:hover,
+      &:focus-within {
+        transform: translate(-4px, -4px);
+      }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       transition: none;
+      transform: none;
 
       &:after,
       .img {
