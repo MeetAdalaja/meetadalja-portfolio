@@ -1,12 +1,12 @@
 ---
-date: '2026-05-01'
-title: 'Software Developer'
+date: '2025-01-01'
+title: 'Full Stack Developer'
 company: 'ThreatLocker'
-location: 'Canada'
-range: 'January 2025 - Present'
+location: 'Toronto, Canada'
+range: 'January 2025 - June 2026'
 url: 'https://www.threatlocker.com/'
 ---
 
-- Bringing full-stack product engineering into a security-first environment, with emphasis on dependable interfaces, guarded workflows, validation, and release quality.
-- Applying experience with TypeScript, React, Node/NestJS, JWT/RBAC, OpenAPI contracts, CI/CD, and production debugging to cybersecurity product work.
-- Continuing the same operating style from previous roles: clarify requirements early, communicate trade-offs, ship clean code, and leave systems easier for the next developer to maintain.
+- Enhanced production REST APIs with standardized validation, error handling, and Swagger/OpenAPI documentation for secure SaaS applications.
+- Integrated Stripe, Firebase, and AWS S3 for payments, authentication, and cloud-based file storage.
+- Improved software delivery and reliability with Docker, Jenkins, GitHub Actions, Jest, Supertest, and CI/CD pipelines.

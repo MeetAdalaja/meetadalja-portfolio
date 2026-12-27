@@ -1,146 +1,60 @@
-<<<<<<< HEAD
+# Meet Adalaja — Full Stack Software Engineer Portfolio
 
-# meetadalaja-updatedPortfolio
+A Gatsby/React portfolio highlighting enterprise software experience, architectural decisions, and selected projects.
 
-=======
+**Live portfolio:** https://meetadalja-portfolio.vercel.app
+**Source:** https://github.com/MeetAdalaja/meetadalja-portfolio
 
-# Meet Adalaja — Developer Portfolio (Gatsby.js)
+## Stack
 
-A fast, polished portfolio site built with **Gatsby.js** to showcase projects, skills, and experience —
-deployed to Vercel.
+- Gatsby 3 and React 17
+- Styled Components, Gatsby Image, Markdown and GraphQL
+- Vercel deployment
+- ESLint, Prettier, Yarn and Husky
 
-[![Website](https://img.shields.io/website?url=https%3A%2F%2Fmeetadalja-portfolio.vercel.app)](https://meetadalja-portfolio.vercel.app)
-[![Last commit](https://img.shields.io/github/last-commit/MeetAdalaja/meetadalja-portfolio)](https://github.com/MeetAdalaja/meetadalja-portfolio/commits/main)
-[![Repo size](https://img.shields.io/github/repo-size/MeetAdalaja/meetadalja-portfolio)](https://github.com/MeetAdalaja/meetadalja-portfolio)
-![Built with](https://img.shields.io/badge/built%20with-Gatsby-7026B9)
-![Deployed on](https://img.shields.io/badge/deployed%20on-Vercel-000000)
+## Local development
 
----
-
-## ✨ Live Demo
-
-**https://meetadalja-portfolio.vercel.app**
-
----
-
-## 📦 Tech Stack
-
-- **Framework:** Gatsby.js (React)
-- **Language:** JavaScript (ESNext)
-- **Styles:** CSS / Gatsby starter styles (customizable)
-- **Build/Deploy:** Vercel
-- **Tooling:** Yarn / npm, ESLint, Prettier
-
-> The repo includes an `.nvmrc` — recommended Node version: **v16.16.0 (LTS)**.
-
----
-
-## 🗂️ Repository Structure
-
-```text
-meetadalja-portfolio/
-├─ content/        # Portfolio data (sections, projects, skills, socials, etc.)
-├─ src/            # Components, pages, and UI logic
-├─ static/         # Static assets served as-is
-├─ gatsby-*.js     # Gatsby configuration (config/node/ssr/browser)
-├─ .husky/         # Git hooks (if enabled)
-├─ .eslintrc       # ESLint config
-├─ prettier.config.js
-├─ .nvmrc          # Node version pin (v16.16.0)
-└─ package.json
-```
-
-> Tip: keep text/images for content under `content/` and `static/` so the site stays configurable.
-
----
-
-## ⚙️ Local Development
-
-### 1) Clone & install
+The repository uses an older Gatsby toolchain. The `.nvmrc` pins Node 16.16.0 for compatibility with the original project; Node 16 has reached end of support, so an upgrade should be planned and tested separately.
 
 ```bash
-git clone https://github.com/MeetAdalaja/meetadalja-portfolio.git
-cd meetadalja-portfolio
-# optional but recommended (uses .nvmrc):
-nvm install && nvm use
-# install deps (choose one)
-yarn         # or: npm install
+nvm use
+npm install
+npm start
 ```
 
-### 2) Run the dev server
+The dev server defaults to `http://localhost:8000`.
 
 ```bash
-npm start    # or: yarn start
-# default: http://localhost:8000
+npm run build
+npm run serve
 ```
 
-### 3) Production build & preview
+> The project includes `yarn.lock`; use a consistent package manager when updating dependencies. Do not commit generated Gatsby cache or build directories.
 
-```bash
-npm run build    # generates /public
-npm run serve    # serves the production build
-```
+## Editing content
 
----
+| Content | Source |
+| --- | --- |
+| Identity, social links, email and nav | `src/config.js` |
+| Hero and engineering metrics | `src/components/sections/hero.js`, `impact.js` |
+| About, skills and education | `src/components/sections/about.js` |
+| Work experience | `content/jobs/*/index.md` |
+| Four featured projects | `content/featured/*/index.md` |
+| Other noteworthy projects | `content/projects/*.md` |
+| Blog content | `content/posts/` |
+| Downloadable resume | `static/resume.pdf` |
 
-## 🧩 Customizing Content
+Featured projects use numeric `order` metadata; noteworthy projects use numeric `priority` metadata. Smaller numbers appear first. The selected work is: RBAC Task Management, RelayHaven Social, Clinic Management, and Real-Time Support.
 
-You can update most of the portfolio without touching components:
+When a project has no public live demo, its GitHub link still leads directly to the code. The optional `preview` field may link to `/coming-soon/?project=...`, which explains where to find the technical implementation.
 
-- **Profile & socials:** Edit entries in `content/` (e.g., name, title, links).
-- **Skills:** Add or reorder skills in `content/` (grouped or as a flat list).
-- **Projects:** Add each project with title, tech stack, description, repo/demo links, and images.
-- **Experience / Education:** Add timeline entries with role, org, dates, and highlights.
+## Change validation
 
-> After editing `content/`, restart the dev server to ensure changes are reflected.
+- Review all public text against the resume and source repositories.
+- Run a Gatsby production build, confirm the home page and `/archive`, and inspect the project-preview route.
+- Test the mobile navigation, selected-project order, outbound links, SEO tags, and downloadable resume.
+- Keep the existing design and interaction patterns unless explicitly changing them.
 
----
+## Deployment
 
-## 🧪 Quality & Formatting
-
-- **Lint:** `npm run lint` (if script present)
-- **Format:** `npm run format` (if script present)
-
-> ESLint and Prettier configs are included; wire scripts as desired in `package.json`.
-
----
-
-## ☁️ Deploy to Vercel
-
-A Vercel project is already connected. For a fresh deployment:
-
-1. **New Project → Import GitHub repo**
-2. **Framework Preset:** Gatsby
-3. **Build Command:** `npm run build` (or `gatsby build`)
-4. **Output Directory:** `public`
-5. **Node Version:** respect `.nvmrc` (16.16.0) or set in Vercel’s Project → Settings → Node.js
-6. Deploy — your site will be on **https://meetadalja-portfolio.vercel.app**
-
-> For custom domains, add them under **Vercel → Project → Domains** and redeploy.
-
----
-
----
-
-## 🧭 Roadmap (Nice-to-have)
-
-- [ ] Add a **Projects** filter by tech/tag
-- [ ] Light/Dark **theme toggle**
-- [ ] **Blog** section with Markdown posts
-- [ ] Add **analytics** (e.g., Plausible or Google Analytics via plugin)
-- [ ] Lighthouse pass (preload fonts, optimize images, lazy-load heavier assets)
-
----
-
-## 📄 License
-
-If you intend to open-source this portfolio, add a license file (e.g., MIT).
-Otherwise, you can leave it unlicensed for personal use.
-
----
-
-## 🙏 Acknowledgements
-
-- Gatsby.js community & plugin authors
-- Open-source tool maintainers that power the web
-  > > > > > > > 5ab7f4a (Initial commit)
+Deployment is configured externally in Vercel. For a Gatsby deployment, the build command is `npm run build` and the output directory is `public`. Confirm the production branch and Node configuration in the Vercel project before deploying.

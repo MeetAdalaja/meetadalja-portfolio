@@ -110,27 +110,27 @@ const StyledImpactSection = styled.section`
 
 const impactStats = [
   {
-    value: '$180K',
-    label: 'annualized impact',
-    detail: 'Improved cart, checkout, and order tracking flows for 200+ daily users.',
+    value: '8',
+    label: 'enterprise microservices',
+    detail: 'Worked across healthcare services for device management, content scheduling, and integrations at LTTS.',
     accent: 'var(--amber)',
   },
   {
-    value: '45%',
-    label: 'lower MTTR',
-    detail: 'Used logs, tracing, runbooks, and profiling to move faster from signal to fix.',
+    value: '100+',
+    label: 'REST APIs developed',
+    detail: 'Built Node.js/Express/NestJS endpoints for enterprise workflows at TechAnek.',
     accent: 'var(--green)',
   },
   {
-    value: '100+',
-    label: 'REST endpoints',
-    detail: 'Built Node.js/NestJS APIs with validation, auth, MongoDB, SQL, and tests.',
+    value: '30–40%',
+    label: 'faster dashboards',
+    detail: 'Improved frontend, API, and database performance at Purezza Technologies.',
     accent: 'var(--blue)',
   },
   {
-    value: '6+',
-    label: 'developers coached',
-    detail: 'Led sprint planning, PR standards, and intern mentorship after a fast promotion.',
+    value: '200+',
+    label: 'daily users supported',
+    detail: 'Delivered cart, checkout, and order-tracking experiences for active commerce users.',
     accent: 'var(--pink)',
   },
 ];
@@ -157,8 +157,8 @@ const Impact = () => {
           <h2>Business, reliability, security, and team velocity.</h2>
         </div>
         <p className="lead">
-          I like portfolios that make the work inspectable. These are the signals I want a hiring
-          manager to remember before they even reach the project section.
+          From distributed healthcare services to commerce workflows, I focus on software that
+          serves real users, scales predictably, and improves with measurable results.
         </p>
       </div>
 

@@ -1,5 +1,6 @@
 ---
 serial: '14'
+priority: 10
 title: 'TextUtils'
 github: 'https://github.com/MeetAdalaja/React-TextUtils'
 external: 'https://react-text-utils-sepia.vercel.app/'

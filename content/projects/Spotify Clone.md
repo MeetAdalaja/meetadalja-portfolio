@@ -1,5 +1,6 @@
 ---
 serial: '02'
+priority: 25
 title: 'Spotify Clone'
 github: ''
 external: ''

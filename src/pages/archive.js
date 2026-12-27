@@ -73,7 +73,7 @@ const StyledTableContainer = styled.div`
     }
 
     td {
-      &.year {
+      &.index {
         padding-right: 20px;
 
         @media (max-width: 768px) {
@@ -155,7 +155,7 @@ const ArchivePage = ({ location, data }) => {
           <table>
             <thead>
               <tr>
-                <th>Year</th>
+                <th scope="col">No.</th>
                 <th>Title</th>
                 <th className="hide-on-mobile">Built with</th>
                 <th>Link</th>
@@ -164,10 +164,10 @@ const ArchivePage = ({ location, data }) => {
             <tbody>
               {projects.length > 0 &&
                 projects.map(({ node }, i) => {
-                  const { serial, github, external, title, tech } = node.frontmatter;
+                  const { github, external, title, tech } = node.frontmatter;
                   return (
                     <tr key={i} ref={el => (revealProjects.current[i] = el)}>
-                      <td className="overline year">{`${serial}`}</td>
+                      <td className="overline index">{String(i + 1).padStart(2, '0')}</td>
 
                       <td className="title">{title}</td>
 
@@ -217,12 +217,11 @@ export const pageQuery = graphql`
   {
     allMarkdownRemark(
       filter: { fileAbsolutePath: { regex: "/content/projects/" } }
-      sort: { fields: [frontmatter___serial], order: DESC }
+      sort: { fields: [frontmatter___priority], order: ASC }
     ) {
       edges {
         node {
           frontmatter {
-            serial
             title
             tech
             github

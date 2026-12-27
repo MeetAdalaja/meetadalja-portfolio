@@ -278,26 +278,26 @@ const Hero = () => {
   }, []);
 
   const metrics = [
-    ['200+', 'daily users supported'],
-    ['2.2s -> 1.2s', 'p95 latency improved'],
-    ['100+', 'REST endpoints shipped'],
-    ['5-level', 'RBAC product model'],
+    ['4+', 'years building software'],
+    ['12-stage', 'device provisioning workflow'],
+    ['5-level', 'role-based access control'],
+    ['50+', 'additional orders per month'],
   ];
 
   const copyItems = [
     <p key="kicker" className="kicker">
-      Full-stack developer & team lead
+      Full Stack Software Engineer
     </p>,
     <h1 key="name" className="big-heading">
       Meet Adalaja.
     </h1>,
     <h2 key="headline" className="big-heading">
-      I build secure, fast product experiences.
+      I engineer scalable software, from UI to infrastructure.
     </h2>,
     <p key="summary" className="summary">
-      I turn fuzzy product problems into clean interfaces, predictable APIs, and releases that teams
-      can trust. My work spans React, Angular, Next.js, Node/NestJS, SQL/MongoDB, JWT/RBAC, CI/CD,
-      and performance tuning with measurable business impact.
+      I build enterprise web applications, microservices, and reliable APIs using TypeScript, React,
+      Angular, Node.js, PostgreSQL, and AWS. I focus on secure systems, thoughtful interfaces,
+      production reliability, and measurable performance improvements.
     </p>,
     <div key="metrics" className="metric-strip">
       {metrics.map(([value, label]) => (
@@ -318,51 +318,51 @@ const Hero = () => {
   ];
 
   const signalPanel = (
-    <aside className="signal-panel" aria-label="Selected engineering impact">
+    <aside className="signal-panel" aria-label="Engineering strengths">
       <div className="panel-top">
         <div className="lights" aria-hidden="true">
           <span />
           <span />
           <span />
         </div>
-        <span>impact.log</span>
+        <span>engineering.log</span>
       </div>
       <div className="panel-body">
         <div className="status">
-          <p className="label">current signal</p>
-          <strong>Product engineer with a security and reliability bias.</strong>
+          <p className="label">engineering focus</p>
+          <strong>Full-stack engineering with backend depth and production ownership.</strong>
         </div>
 
         <div className="signal-row">
-          <span>checkout</span>
+          <span>backend</span>
           <div className="rail">
-            <span style={{ width: '82%' }} />
+            <span style={{ width: '84%' }} />
           </div>
-          <span>+$180K</span>
+          <span>REST</span>
         </div>
         <div className="signal-row">
-          <span>MTTR</span>
+          <span>systems</span>
           <div className="rail">
-            <span style={{ width: '72%' }} />
+            <span style={{ width: '76%' }} />
           </div>
-          <span>-45%</span>
+          <span>RBAC</span>
         </div>
         <div className="signal-row">
-          <span>release</span>
+          <span>delivery</span>
           <div className="rail">
-            <span style={{ width: '64%' }} />
+            <span style={{ width: '71%' }} />
           </div>
-          <span>8 &rarr; 4/qtr</span>
+          <span>CI/CD</span>
         </div>
 
         <div className="panel-note">
           <p>
             <span>Security</span>
-            JWT, RBAC, OpenAPI, validation, webhooks, idempotency.
+            JWT, RBAC, validation, OpenAPI, and secure service integrations.
           </p>
           <p>
-            <span>Delivery</span>
-            PR standards, mentoring, CI/CD, Docker, Azure/AWS parity.
+            <span>Reliability</span>
+            AWS, Docker, testing, code reviews, and incident response.
           </p>
         </div>
       </div>

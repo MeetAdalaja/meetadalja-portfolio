@@ -103,24 +103,60 @@ const StyledPic = styled.div`
   .wrapper {
     position: relative;
     overflow: hidden;
+    isolation: isolate;
     border: 1px solid rgba(244, 247, 243, 0.12);
     border-radius: var(--border-radius);
-    background-color: var(--green);
+    background-color: var(--light-navy);
     box-shadow: 0 28px 70px -44px var(--navy-shadow);
+    transition: border-color 300ms ease, box-shadow 300ms ease;
+
+    &:after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      background: linear-gradient(135deg, rgba(53, 240, 189, 0.16), transparent 62%);
+      opacity: 0;
+      transition: opacity 350ms ease;
+    }
 
     .img {
       position: relative;
+      display: block;
       border-radius: var(--border-radius);
-      mix-blend-mode: multiply;
-      filter: grayscale(100%) contrast(1.05);
-      transition: var(--transition);
+      mix-blend-mode: normal;
+      filter: none;
+      transform: scale(1);
+      transition: transform 420ms ease, filter 350ms ease;
     }
 
     &:hover,
     &:focus-within {
+      border-color: rgba(53, 240, 189, 0.45);
+      box-shadow: 0 34px 76px -40px var(--navy-shadow), 0 0 0 1px rgba(53, 240, 189, 0.12);
+
+      &:after {
+        opacity: 1;
+      }
+
       .img {
-        filter: none;
-        mix-blend-mode: normal;
+        transform: scale(1.025);
+        filter: brightness(1.04) saturate(1.07);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
+
+      &:after,
+      .img {
+        transition: none;
+      }
+
+      &:hover .img,
+      &:focus-within .img {
+        transform: none;
       }
     }
   }
@@ -171,14 +207,15 @@ const About = () => {
   const skills = [
     'TypeScript / JavaScript / SQL',
     'React / Next.js / Angular',
-    'Redux Toolkit / RTK Query',
-    'Node.js / Express / NestJS',
-    'PostgreSQL / MySQL / MongoDB',
-    'Redis / TypeORM / Migrations',
-    'JWT / RBAC / Swagger / GraphQL',
-    'Jest / Supertest / API testing',
-    'Docker / CI/CD / GitHub Actions',
-    'AWS / Azure DevOps / Linux',
+    'Redux Toolkit / RTK Query / Material UI',
+    'Node.js / Express / NestJS / GraphQL',
+    'REST APIs / RabbitMQ / Microservices',
+    'PostgreSQL / MySQL / MongoDB / Redis',
+    'TypeORM / Knex.js / Migrations',
+    'JWT / RBAC / Swagger / OpenAPI',
+    'Jest / Vitest / Supertest / SonarQube',
+    'AWS / Docker / CI/CD / GitHub Actions',
+    'Jenkins / Azure DevOps / Linux',
   ];
 
   return (
@@ -188,39 +225,32 @@ const About = () => {
       <div className="inner">
         <StyledText>
           <p>
-            I am a full-stack developer who likes product work with real constraints: users waiting
-            on a slow dashboard, operators needing reliable order states, teams needing cleaner
-            release paths, and APIs that should be secure by default.
+            I am a Full Stack Software Engineer who builds secure web applications and reliable
+            backend services. I enjoy solving the architectural and operational challenges that
+            emerge beyond the initial release.
           </p>
 
           <p>
-            My experience spans Purezza Technologies, TechAnek, InfoLabz, and a newer ThreatLocker
-            chapter where the through-line is security-first product thinking. I have shipped
-            React/Angular/Next.js interfaces, Node/NestJS APIs, JWT/RBAC authorization, OpenAPI
-            contracts, SQL/MongoDB data work, tests, CI/CD, and the runbooks that make production
-            less mysterious.
+            At LTTS, I work across eight healthcare microservices, improving device workflows,
+            PostgreSQL queries, RabbitMQ recovery, and external integrations. My earlier roles span
+            SaaS engineering at ThreatLocker, commerce systems and team leadership at Purezza, and
+            REST API development at TechAnek.
           </p>
 
           <div className="focus-grid">
             <div className="focus-card">
-              <span>01 / Product UI</span>
-              <p>Interfaces that feel clear under pressure, not just polished in a screenshot.</p>
+              <span>01 / Backend Engineering</span>
+              <p>Business logic, REST APIs, validation, and data models built for operational workflows.</p>
             </div>
             <div className="focus-card">
-              <span>02 / Platform APIs</span>
-              <p>Typed contracts, validation, permissions, testing, and measurable latency wins.</p>
+              <span>02 / Service Architecture</span>
+              <p>Typed contracts, RBAC, integrations, queues, and maintainable services.</p>
             </div>
             <div className="focus-card">
-              <span>03 / Team Systems</span>
-              <p>PR standards, mentoring, sprint breakdown, CI/CD, and fewer repeat defects.</p>
+              <span>03 / Production Reliability</span>
+              <p>CI/CD, testing, code reviews, incident response, and dependable releases.</p>
             </div>
           </div>
-
-          <p>
-            I completed my M.Sc. in Computer Science at Algoma University with a 3.9 GPA, and I keep
-            building practical projects that prove range: a multi-tenant RBAC task board,
-            MailGenieAI for Gmail, and a Canada crime forecasting pipeline.
-          </p>
 
           <p>Technologies I have been working with recently:</p>
 
@@ -249,7 +279,7 @@ const About = () => {
             </p>
             <p>
               <span>Education</span>
-              M.Sc. CS, 3.9 GPA
+              M.Sc. CS, 3.9/4.0 GPA
             </p>
           </div>
         </StyledPic>

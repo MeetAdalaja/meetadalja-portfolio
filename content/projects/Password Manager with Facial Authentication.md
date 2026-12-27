@@ -1,5 +1,6 @@
 ---
 serial: '19'
+priority: 8
 title: 'Password Manager with Facial Authentication'
 github: ''
 external: ''

@@ -1,5 +1,6 @@
 ---
 serial: '05'
+priority: 21
 title: 'CV Screener'
 github: ''
 external: ''

@@ -1,5 +1,6 @@
 ---
 serial: '06'
+priority: 11
 title: 'Magic Notes'
 github: 'https://github.com/MeetAdalaja/Magic-Notes'
 external: 'https://meetadalaja.github.io/Magic-Notes/'

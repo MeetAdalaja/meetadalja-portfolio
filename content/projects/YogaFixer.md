@@ -1,5 +1,6 @@
 ---
 serial: '12'
+priority: 27
 title: 'YogaFixer'
 github: ''
 external: ''

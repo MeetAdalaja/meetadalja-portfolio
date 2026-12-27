@@ -1,5 +1,6 @@
 ---
 serial: '13'
+priority: 9
 title: 'NewsFromAPI'
 github: 'https://github.com/MeetAdalaja/React-NewsApp'
 external: 'https://react-news-app-liart-one.vercel.app/'

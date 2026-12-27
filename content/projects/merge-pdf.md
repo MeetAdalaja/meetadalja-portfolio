@@ -1,5 +1,6 @@
 ---
 serial: '16'
+priority: 7
 title: 'Merge PDF Tool'
 github: 'https://github.com/MeetAdalaja/Merge-PDF-Tool'
 external: ''

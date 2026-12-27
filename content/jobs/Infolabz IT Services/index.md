@@ -1,5 +1,5 @@
 ---
-date: '2023-08-31'
+date: '2022-05-01'
 title: 'React Developer Intern'
 company: 'InfoLabz IT Services'
 location: 'India'

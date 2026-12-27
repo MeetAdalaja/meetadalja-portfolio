@@ -1,5 +1,6 @@
 ---
 serial: '18'
+priority: 5
 title: 'Canada Crime Forecasting - ML Pipeline'
 github: 'https://github.com/MeetAdalaja/Predicting-and-Analyzing-Crime-Trends-in-Canada-1998-2023-.git'
 external: 'https://public.tableau.com/app/profile/meet.adalaja/viz/PredictingandAnalyzingCrimeTrendsinCanada1998-2023/CorrelationbetweenClearedbychargevsClearedotherwiseWithDifferencetoo'
