@@ -2,7 +2,7 @@
 date: '2025-01-01'
 title: 'Full Stack Developer'
 company: 'ThreatLocker'
-location: 'Canada'
+location: 'Toronto, Canada'
 range: 'January 2025 - June 2026'
 url: 'https://www.threatlocker.com/'
 ---

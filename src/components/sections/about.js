@@ -103,24 +103,60 @@ const StyledPic = styled.div`
   .wrapper {
     position: relative;
     overflow: hidden;
+    isolation: isolate;
     border: 1px solid rgba(244, 247, 243, 0.12);
     border-radius: var(--border-radius);
-    background-color: var(--green);
+    background-color: var(--light-navy);
     box-shadow: 0 28px 70px -44px var(--navy-shadow);
+    transition: border-color 300ms ease, box-shadow 300ms ease;
+
+    &:after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      background: linear-gradient(135deg, rgba(53, 240, 189, 0.16), transparent 62%);
+      opacity: 0;
+      transition: opacity 350ms ease;
+    }
 
     .img {
       position: relative;
+      display: block;
       border-radius: var(--border-radius);
       mix-blend-mode: normal;
       filter: none;
-      transition: var(--transition);
+      transform: scale(1);
+      transition: transform 420ms ease, filter 350ms ease;
     }
 
     &:hover,
     &:focus-within {
+      border-color: rgba(53, 240, 189, 0.45);
+      box-shadow: 0 34px 76px -40px var(--navy-shadow), 0 0 0 1px rgba(53, 240, 189, 0.12);
+
+      &:after {
+        opacity: 1;
+      }
+
       .img {
-        filter: grayscale(100%) contrast(1.05);
-        mix-blend-mode: multiply;
+        transform: scale(1.025);
+        filter: brightness(1.04) saturate(1.07);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
+
+      &:after,
+      .img {
+        transition: none;
+      }
+
+      &:hover .img,
+      &:focus-within .img {
+        transform: none;
       }
     }
   }
@@ -243,7 +279,7 @@ const About = () => {
             </p>
             <p>
               <span>Education</span>
-              M.Sc. CS, 3.9 GPA
+              M.Sc. CS, 3.9/4.0 GPA
             </p>
           </div>
         </StyledPic>

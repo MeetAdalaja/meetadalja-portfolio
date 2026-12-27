@@ -178,6 +178,7 @@ const Jobs = () => {
             frontmatter {
               title
               company
+              tabLabel
               location
               range
               url
@@ -252,7 +253,7 @@ const Jobs = () => {
         <StyledTabList role="tablist" aria-label="Job tabs" onKeyDown={e => onKeyDown(e)}>
           {jobsData &&
             jobsData.map(({ node }, i) => {
-              const { company } = node.frontmatter;
+              const { company, tabLabel } = node.frontmatter;
               return (
                 <StyledTabButton
                   key={i}
@@ -264,7 +265,7 @@ const Jobs = () => {
                   tabIndex={activeTabId === i ? '0' : '-1'}
                   aria-selected={activeTabId === i ? true : false}
                   aria-controls={`panel-${i}`}>
-                  <span>{company}</span>
+                  <span>{tabLabel || company}</span>
                 </StyledTabButton>
               );
             })}

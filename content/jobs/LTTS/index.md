@@ -2,6 +2,7 @@
 date: '2026-06-29'
 title: 'Software Engineer (Full Stack)'
 company: 'L&T Technology Services (LTTS)'
+tabLabel: 'L&T Technology Services'
 location: 'Toronto, ON'
 range: 'June 2026 - Present'
 url: 'https://www.ltts.com/'
