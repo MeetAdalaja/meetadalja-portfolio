@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { useStaticQuery, graphql } from 'gatsby';
 import { GatsbyImage, getImage } from 'gatsby-plugin-image';
 import styled from 'styled-components';
@@ -312,6 +312,15 @@ const StyledProject = styled.li`
       transition: transform 420ms ease, filter 350ms ease;
     }
 
+    .static-cover {
+      display: block;
+      width: 100%;
+      height: 100%;
+      min-height: inherit;
+      object-fit: cover;
+      object-position: center center;
+    }
+
     &:hover,
     &:focus-within {
       border-color: rgba(53, 240, 189, 0.42);
@@ -389,6 +398,35 @@ const StyledProject = styled.li`
   }
 `;
 
+
+const ProjectArtwork = ({ image, staticCover, title }) => {
+  const [imageUnavailable, setImageUnavailable] = useState(false);
+
+  if (image) {
+    return <GatsbyImage image={image} alt={title} className="img" />;
+  }
+
+  if (staticCover && !imageUnavailable) {
+    return (
+      <img
+        src={staticCover}
+        alt={title}
+        className="img static-cover"
+        loading="lazy"
+        onError={() => setImageUnavailable(true)}
+      />
+    );
+  }
+
+  return (
+    <div className="project-placeholder">
+      <span className="placeholder-kicker">SELECTED ENGINEERING WORK</span>
+      <strong>{title}</strong>
+      <span className="placeholder-line" />
+    </div>
+  );
+};
+
 const Featured = () => {
   const data = useStaticQuery(graphql`
     {
@@ -412,6 +450,7 @@ const Featured = () => {
               github
               external
               preview
+              staticCover
             }
             html
           }
@@ -444,7 +483,7 @@ const Featured = () => {
         {featuredProjects &&
           featuredProjects.map(({ node }, i) => {
             const { frontmatter, html } = node;
-            const { external, preview, title, tech, github, cover } = frontmatter;
+            const { external, preview, title, tech, github, cover, staticCover } = frontmatter;
             const image = cover ? getImage(cover) : null;
             const primaryLink = external || preview || github;
 
@@ -491,15 +530,7 @@ const Featured = () => {
 
                 <div className="project-image">
                   <a href={primaryLink} aria-label={`Explore ${title}`}>
-                    {image ? (
-                      <GatsbyImage image={image} alt={title} className="img" />
-                    ) : (
-                      <div className="project-placeholder">
-                        <span className="placeholder-kicker">SELECTED ENGINEERING WORK</span>
-                        <strong>{title}</strong>
-                        <span className="placeholder-line" />
-                      </div>
-                    )}
+                    <ProjectArtwork image={image} staticCover={staticCover} title={title} />
                   </a>
                 </div>
               </StyledProject>
