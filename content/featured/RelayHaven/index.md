@@ -3,7 +3,7 @@ order: 2
 showFeatured: true
 title: 'RelayHaven Social Platform'
 github: 'https://github.com/MeetAdalaja/relayhaven-social-platform'
-preview: '/coming-soon/?project=relayhaven'
+external: 'https://relayhaven-social-ten.vercel.app/'
 tech:
   - React
   - TypeScript
