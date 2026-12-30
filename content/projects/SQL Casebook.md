@@ -10,7 +10,7 @@ tech:
   - WebAssembly
   - Web Workers
   - SQL
-showInProjects: true
+showInProjects: false
 ---
 
 Built a browser-based SQL investigation simulator featuring 16 interactive cases and 61 missions. Runs real SQLite queries with an evidence notebook, query-plan analysis, and guided interview practice.
