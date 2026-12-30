@@ -2,6 +2,7 @@
 order: 3
 showFeatured: true
 title: 'SQL Casebook'
+staticCover: '/projects/UI.webp'
 github: 'https://github.com/MeetAdalaja/sql-casebook'
 external: 'https://meetadalaja.github.io/sql-casebook/'
 tech:
