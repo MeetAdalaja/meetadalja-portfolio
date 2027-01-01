@@ -204,19 +204,6 @@ const About = () => {
     sr.reveal(revealContainer.current, srConfig());
   }, []);
 
-  const skills = [
-    'TypeScript / JavaScript / SQL',
-    'React / Next.js / Angular',
-    'Redux Toolkit / RTK Query / Material UI',
-    'Node.js / Express / NestJS / GraphQL',
-    'REST APIs / RabbitMQ / Microservices',
-    'PostgreSQL / MySQL / MongoDB / Redis',
-    'TypeORM / Knex.js / Migrations',
-    'JWT / RBAC / Swagger / OpenAPI',
-    'Jest / Vitest / Supertest / SonarQube',
-    'AWS / Docker / CI/CD / GitHub Actions',
-    'Jenkins / Azure DevOps / Linux',
-  ];
 
   return (
     <StyledAboutSection id="about" ref={revealContainer}>
@@ -237,28 +224,7 @@ const About = () => {
             REST API development at TechAnek.
           </p>
 
-          <div className="focus-grid">
-            <div className="focus-card">
-              <span>01 / Backend Engineering</span>
-              <p>Business logic, REST APIs, validation, and data models built for operational workflows.</p>
-            </div>
-            <div className="focus-card">
-              <span>02 / Service Architecture</span>
-              <p>Typed contracts, RBAC, integrations, queues, and maintainable services.</p>
-            </div>
-            <div className="focus-card">
-              <span>03 / Production Reliability</span>
-              <p>CI/CD, testing, code reviews, incident response, and dependable releases.</p>
-            </div>
-          </div>
 
-          <p>Technologies I have been working with recently:</p>
-
-          <ul className="skills-list">
-            {skills.map((skill, i) => (
-              <li key={i}>{skill}</li>
-            ))}
-          </ul>
         </StyledText>
 
         <StyledPic>
