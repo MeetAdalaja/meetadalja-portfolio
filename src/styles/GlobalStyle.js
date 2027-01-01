@@ -76,9 +76,9 @@ const GlobalStyle = createGlobalStyle`
     -webkit-font-smoothing: antialiased;
     background-color: var(--navy);
     background-image:
-      linear-gradient(rgba(53, 240, 189, 0.035) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(103, 183, 255, 0.03) 1px, transparent 1px),
-      linear-gradient(135deg, rgba(246, 189, 96, 0.06), rgba(11, 18, 17, 0) 38%);
+      linear-gradient(rgba(244, 181, 68, 0.025) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(120, 169, 255, 0.028) 1px, transparent 1px),
+      linear-gradient(135deg, rgba(244, 181, 68, 0.045), rgba(8, 10, 15, 0) 38%);
     background-size: 38px 38px, 38px 38px, 100% 100%;
     background-attachment: fixed;
     color: var(--slate);

@@ -248,6 +248,10 @@ const Jobs = () => {
   return (
     <StyledJobsSection id="jobs" ref={revealContainer}>
       <h2 className="numbered-heading">Where I’ve Worked</h2>
+      <p className="experience-intro">
+        Building and supporting software across enterprise platforms, secure SaaS products,
+        commerce systems, and engineering teams.
+      </p>
 
       <div className="inner">
         <StyledTabList role="tablist" aria-label="Job tabs" onKeyDown={e => onKeyDown(e)}>

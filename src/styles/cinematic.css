@@ -431,3 +431,18 @@ main.cinematic-main.fillHeight {
   .featured-list.can-reveal .feature-card:not(.is-visible):not(:focus-within) { opacity: 1; transform: none; }
   .feature-art:hover .feature-image, .feature-art:hover .gatsby-image-wrapper { transform: none; }
 }
+
+/* Final editorial details and robust image/keyboard behaviour. */
+.cinematic-logo { position: relative; }
+.cinematic-logo-mark { left: 7px; top: 7px; }
+@media (max-width: 768px) { .cinematic-logo-mark { top: 7px; } }
+.feature-art .gatsby-image-wrapper img { object-fit: contain !important; object-position: center center !important; }
+.cinematic-main #jobs .experience-intro { color: #9eacc0; max-width: 740px; font-size: clamp(17px,1.6vw,20px);
+  margin: -22px 0 42px; line-height: 1.6; }
+.cinematic-main #about .inner { align-items: center; }
+.cinematic-main #about .profile-meta { text-align: left; }
+.cinematic-main #about .wrapper .img { width: 100%; }
+.cinematic-main #contact .title { text-wrap: balance; }
+.cinematic-main #contact .overline { justify-content: center; }
+.cinematic-main #contact .overline:after, .cinematic-main #contact .overline:before { display: none; }
+@media (max-width: 768px) { .cinematic-main #jobs .experience-intro { margin-top: 0; } }

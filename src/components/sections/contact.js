@@ -86,9 +86,9 @@ const Contact = () => {
 
   return (
     <StyledContactSection id="contact" ref={revealContainer}>
-      <h2 className="numbered-heading overline">What is next?</h2>
+      <h2 className="numbered-heading overline">07 / LET'S BUILD</h2>
 
-      <h2 className="title">Let's build something useful.</h2>
+      <h2 className="title">Let's build something that matters.</h2>
 
       <p>
         I am open to full-stack, frontend, backend, and product engineering roles where the work
