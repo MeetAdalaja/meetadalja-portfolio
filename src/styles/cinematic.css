@@ -446,3 +446,34 @@ main.cinematic-main.fillHeight {
 .cinematic-main #contact .overline { justify-content: center; }
 .cinematic-main #contact .overline:after, .cinematic-main #contact .overline:before { display: none; }
 @media (max-width: 768px) { .cinematic-main #jobs .experience-intro { margin-top: 0; } }
+
+/* Type belongs to the scene: selective masked reveals, with static fallbacks. */
+@keyframes editorialLineReveal {
+  from { opacity: 0; clip-path: inset(0 0 100% 0); transform: translateY(20px); }
+  to { opacity: 1; clip-path: inset(0 0 0 0); transform: translateY(0); }
+}
+@keyframes sectionTypeReveal {
+  from { opacity: .5; clip-path: inset(0 0 36% 0); transform: translateY(18px); }
+  to { opacity: 1; clip-path: inset(0 0 0 0); transform: translateY(0); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero-display > span { animation: editorialLineReveal .95s var(--lab-ease) both; }
+  .hero-display > span:nth-child(2) { animation-delay: .18s; }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .featured-intro h2, .capabilities-intro h2 {
+      animation: sectionTypeReveal both linear;
+      animation-timeline: view();
+      animation-range: entry 0% cover 28%;
+    }
+  }
+}
+/* Short desktop viewports must not cut off the scroll-stage text or layer labels. */
+@media (min-width: 961px) and (max-height: 720px) {
+  .engineering-scene { height: auto; padding: 95px 0; }
+  .engineering-sticky { position: relative; top: 0; height: auto; }
+  .engineering-stage { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); height: auto; min-height: 0; gap: 10px; }
+  .engineering-stage-grid, .system-centerline { display: none; }
+  .system-node { position: relative; top: auto; left: auto; width: 100%; min-height: 80px; transform: none !important; }
+}
