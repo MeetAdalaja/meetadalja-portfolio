@@ -17,26 +17,11 @@ module.exports = {
   ],
 
   navLinks: [
-    {
-      name: 'Impact',
-      url: '/#impact',
-    },
-    {
-      name: 'About',
-      url: '/#about',
-    },
-    {
-      name: 'Experience',
-      url: '/#jobs',
-    },
-    {
-      name: 'Work',
-      url: '/#projects',
-    },
-    {
-      name: 'Contact',
-      url: '/#contact',
-    },
+    { name: 'Systems', url: '/#systems' },
+    { name: 'Work', url: '/#projects' },
+    { name: 'Experience', url: '/#jobs' },
+    { name: 'About', url: '/#about' },
+    { name: 'Contact', url: '/#contact' },
   ],
 
   colors: {

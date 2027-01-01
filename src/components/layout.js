@@ -1,77 +1,40 @@
-import React, { useState, useEffect } from 'react';
+import React, { useEffect } from 'react';
 import PropTypes from 'prop-types';
-import styled, { ThemeProvider } from 'styled-components';
-import { Head, Loader, Nav, Social, Email, Footer } from '@components';
+import { ThemeProvider } from 'styled-components';
+import { Head, Nav, Social, Email, Footer } from '@components';
 import { GlobalStyle, theme } from '@styles';
-
-const StyledContent = styled.div`
-  display: flex;
-  flex-direction: column;
-  min-height: 100vh;
-`;
+import '../styles/cinematic.css';
 
 const Layout = ({ children, location }) => {
   const isHome = location.pathname === '/';
-  const [isLoading, setIsLoading] = useState(isHome);
-
-  // Sets target="_blank" rel="noopener noreferrer" on external links
-  const handleExternalLinks = () => {
-    const allLinks = Array.from(document.querySelectorAll('a'));
-    if (allLinks.length > 0) {
-      allLinks.forEach(link => {
-        if (link.host !== window.location.host) {
-          link.setAttribute('rel', 'noopener noreferrer');
-          link.setAttribute('target', '_blank');
-        }
-      });
-    }
-  };
 
   useEffect(() => {
-    if (isLoading) {
-      return;
-    }
-
+    const links = Array.from(document.querySelectorAll('a[href^="http"]'));
+    links.forEach(link => {
+      if (link.host !== window.location.host) {
+        link.setAttribute('target', '_blank');
+        link.setAttribute('rel', 'noopener noreferrer');
+      }
+    });
     if (location.hash) {
-      const id = location.hash.substring(1); // location.hash without the '#'
-      setTimeout(() => {
-        const el = document.getElementById(id);
-        if (el) {
-          el.scrollIntoView();
-          el.focus();
-        }
-      }, 0);
+      const el = document.getElementById(location.hash.slice(1));
+      if (el) window.requestAnimationFrame(() => el.scrollIntoView({ block: 'start' }));
     }
-
-    handleExternalLinks();
-  }, [isLoading]);
+  }, [location.pathname, location.hash]);
 
   return (
     <>
       <Head />
-
       <div id="root">
         <ThemeProvider theme={theme}>
           <GlobalStyle />
-
-          <a className="skip-to-content" href="#content">
-            Skip to Content
-          </a>
-
-          {isLoading && isHome ? (
-            <Loader finishLoading={() => setIsLoading(false)} />
-          ) : (
-            <StyledContent>
-              <Nav isHome={isHome} />
-              <Social isHome={isHome} />
-              <Email isHome={isHome} />
-
-              <div id="content">
-                {children}
-                <Footer />
-              </div>
-            </StyledContent>
-          )}
+          <a className="skip-to-content" href="#content">Skip to Content</a>
+          <div className="cinematic-shell">
+            <Nav isHome={isHome} />
+            <Social isHome={isHome} />
+            <Email isHome={isHome} />
+            <div id="content">{children}<Footer /></div>
+          </div>
         </ThemeProvider>
       </div>
     </>
