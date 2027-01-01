@@ -1,28 +1,22 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import styled from 'styled-components';
 import { Layout, Hero, Impact, About, Jobs, Featured, Projects, Contact } from '@components';
-
-const StyledMainContainer = styled.main`
-  counter-reset: section;
-`;
+import EngineeringScene from '../components/sections/engineering';
 
 const IndexPage = ({ location }) => (
   <Layout location={location}>
-    <StyledMainContainer className="fillHeight">
+    <main className="fillHeight cinematic-main">
       <Hero />
-      <Impact />
-      <About />
-      <Jobs />
+      <EngineeringScene />
       <Featured />
+      <Impact />
+      <Jobs />
+      <About />
       <Projects />
       <Contact />
-    </StyledMainContainer>
+    </main>
   </Layout>
 );
 
-IndexPage.propTypes = {
-  location: PropTypes.object.isRequired,
-};
-
+IndexPage.propTypes = { location: PropTypes.object.isRequired };
 export default IndexPage;
