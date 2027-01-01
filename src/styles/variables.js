@@ -2,21 +2,21 @@ import { css } from 'styled-components';
 
 const variables = css`
   :root {
-    --dark-navy: #07110f;
-    --navy: #0b1211f7;
-    --light-navy: #13201d;
-    --lightest-navy: #25443b;
+    --dark-navy: #080a0f;
+    --navy: #0a0e16;
+    --light-navy: #171c26;
+    --lightest-navy: #273145;
     --navy-shadow: rgba(0, 0, 0, 0.46);
-    --dark-slate: #5c6a65;
-    --slate: #91a09b;
-    --light-slate: #bfcbc6;
-    --lightest-slate: #f4f7f3;
-    --white: #fffaf0;
-    --green: #35f0bd;
-    --green-tint: rgba(53, 240, 189, 0.1);
+    --dark-slate: #65758b;
+    --slate: #94a4bb;
+    --light-slate: #bbc6d6;
+    --lightest-slate: #f3f5f7;
+    --white: #ffffff;
+    --green: #f4b544;
+    --green-tint: rgba(244, 181, 68, 0.12);
     --pink: #ff7aa2;
-    --blue: #67b7ff;
-    --amber: #f6bd60;
+    --blue: #78a9ff;
+    --amber: #f4b544;
     --coral: #ff8066;
     --cream: #fff3d7;
 
